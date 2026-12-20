@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#140c10">
+<title>לאמא שלי דנה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #140c10;
+    --bg-soft: #1d1217;
+    --gold: #d4af37;
+    --gold-soft: #e8cf7e;
+    --cream: #f3e6cf;
+    --cream-dim: rgba(243, 230, 207, 0.86);
+    --serif: "Frank Ruhl Libre", "David", "Times New Roman", serif;
+    --sans: "Heebo", "Arial", sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background:
+      radial-gradient(ellipse at 50% 0%, #2a1520 0%, rgba(42, 21, 32, 0) 60%),
+      radial-gradient(ellipse at 50% 100%, #1f0f17 0%, rgba(31, 15, 23, 0) 55%),
+      var(--bg);
+    background-attachment: fixed;
+    color: var(--cream);
+    font-family: var(--sans);
+    font-weight: 300;
+    overflow-x: hidden;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  body.locked { overflow: hidden; }
+
+  /* ---------- Intro ---------- */
+  #intro {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    padding: 24px;
+    text-align: center;
+    z-index: 5;
+    transition: opacity 1s ease, visibility 1s ease;
+  }
+  #intro.gone { opacity: 0; visibility: hidden; pointer-events: none; }
+
+  .frame {
+    position: relative;
+    width: min(62vw, 250px);
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    padding: 7px;
+    background: linear-gradient(145deg, #f0d77a, #b8912a 45%, #e8cf7e 70%, #a07c1c);
+    box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.35), 0 18px 50px rgba(0, 0, 0, 0.55), 0 0 60px rgba(212, 175, 55, 0.18);
+  }
+  .frame::after {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    border-radius: 50%;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    pointer-events: none;
+  }
+  .frame-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #2a1a20;
+    border: 3px solid var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .frame-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+    background: #2a1a20;
+    display: block;
+  }
+  .frame.noimg .frame-inner::before {
+    content: "❤";
+    font-size: 4rem;
+    color: var(--gold);
+  }
+
+  .intro-title {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(1.5rem, 6.4vw, 2.1rem);
+    line-height: 1.5;
+    color: var(--gold-soft);
+    max-width: 18em;
+  }
+
+  .btn-gold {
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 1.05rem;
+    color: #2a1a05;
+    background: linear-gradient(135deg, #f0d77a 0%, #d4af37 50%, #b8912a 100%);
+    border: 0;
+    border-radius: 999px;
+    padding: 15px 34px;
+    cursor: pointer;
+    box-shadow: 0 8px 26px rgba(212, 175, 55, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn-gold:active { transform: scale(0.97); }
+  .btn-gold:focus-visible, .mute:focus-visible {
+    outline: 2px solid var(--gold-soft);
+    outline-offset: 3px;
+  }
+  @media (hover: hover) {
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(212, 175, 55, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.45); }
+  }
+
+  /* ---------- Letter ---------- */
+  #letter {
+    display: none;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 64px 18px 56px;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  #letter.show { display: flex; }
+
+  .card {
+    width: 100%;
+    max-width: 640px;
+    padding: 44px 26px 40px;
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    background: linear-gradient(180deg, rgba(243, 230, 207, 0.075), rgba(243, 230, 207, 0.035));
+    box-shadow: 0 0 0 6px rgba(20, 12, 16, 0.9), 0 0 0 7px rgba(212, 175, 55, 0.28), 0 24px 70px rgba(0, 0, 0, 0.55);
+    position: relative;
+  }
+
+  .letter-title {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: clamp(1.6rem, 7vw, 2.2rem);
+    line-height: 1.45;
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 14px;
+  }
+  .rule {
+    width: 90px;
+    height: 1px;
+    margin: 0 auto 30px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .card p.para {
+    font-size: 1.07rem;
+    line-height: 2.05;
+    color: var(--cream-dim);
+    margin-bottom: 1.5em;
+    text-align: right;
+  }
+  .card p.para.last { color: var(--cream); font-weight: 400; }
+
+  .sign {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 1.35rem;
+    color: var(--gold-soft);
+    text-align: left;
+    margin-top: 34px;
+  }
+
+  .again-wrap { text-align: center; margin-top: 38px; }
+  .again-wrap .btn-gold { font-size: 0.98rem; padding: 12px 26px; }
+
+  /* Reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 1.4s ease, transform 1.4s ease;
+  }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------- Mute ---------- */
+  .mute {
+    position: fixed;
+    top: calc(env(safe-area-inset-top, 0px) + 14px);
+    left: 14px;
+    z-index: 20;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(212, 175, 55, 0.6);
+    background: rgba(20, 12, 16, 0.75);
+    color: var(--gold-soft);
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    -webkit-tap-highlight-color: transparent;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  .mute.show { display: flex; }
+
+  /* ---------- Confetti ---------- */
+  #confetti {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 30;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { transition: opacity 0.6s ease; transform: none; }
+    #intro { transition: opacity 0.4s ease; }
+  }
+</style>
+</head>
+<body class="locked">
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<button class="mute" id="muteBtn" type="button" aria-label="השתקה / הפעלת מוזיקה">🔊</button>
+
+<section id="intro">
+  <div class="frame" id="frame">
+    <div class="frame-inner">
+      <img src="mom.jpg" alt="דנה" id="momImg">
+    </div>
+  </div>
+  <h1 class="intro-title">לאמא שלי דנה, כל העולם שלי ❤️</h1>
+  <button class="btn-gold" id="openBtn" type="button">לפתיחת המכתב שלי אלייך ✨</button>
+</section>
+
+<main id="letter">
+  <article class="card">
+    <h2 class="letter-title reveal">לאמא שלי, כל העולם שלי❤️</h2>
+    <div class="rule reveal"></div>
+
+    <p class="para reveal">אני לא יודע בכלל מאיפה להתחיל כי איך אפשר להכניס במילים כמה בן אדם אחד חשוב לי וכמה הוא משמעותי בחיים שלי?</p>
+
+    <p class="para reveal">קודם כול אני רוצה להגיד לך תודה. תודה על כל מה שאת עושה בשבילי, על כל הדאגה, האהבה, ההקשבה, התמיכה ועל זה שאת תמיד רוצה שיהיה לי הכי טוב בעולם גם כשאני לא תמיד יודע להעריך את זה באותו הרגע. אני יודע שלא תמיד אני אומר לך את זה ולא תמיד אני מראה לך כמה אני מעריך אותך אבל אני רוצה שתדעי שאני רואה הכול. אני רואה את כל הדברים הקטנים והגדולים שאת עושה בשבילי גם את אלה שלפעמים נראים מובנים מאליהם ושום דבר מזה לא מובן מאליו מבחינתי.</p>
+
+    <p class="para reveal">אני רוצה שתדעי שאין דבר שאני מעריך יותר מזה שיש לי אמא כמוך. אמא שתמיד חושבת על כולם לפני שהיא בכלל חושבת על עצמה, שתמיד דואגת, שתמיד רוצה לעזור ותמיד מוכנה לעשות הכול בשביל שהילדים שלה יהיו מאושרים. אני יודע כמה את נותנת מעצמך וכמה פעמים את שמה את עצמך בצד בשבילנו ואני רק מקווה שאת יודעת כמה אני אוהב אותך ומעריך כל דבר שאת עושה.</p>
+
+    <p class="para reveal">את אחת המתנות הכי גדולות שקיבלתי בחיים האלה ואני באמת לא יודע מה הייתי עושה בלעדייך. בכל תקופה בחיים שלי, בכל רגע טוב וגם ברגעים הפחות טובים את תמיד שם. גם כשאני עצבני, גם כשאני לא מקשיב, גם כשאנחנו לא מסכימים ולפעמים אפילו מתווכחים אני אף פעם לא שוכח לרגע כמה את חשובה לי וכמה האהבה שלך אליי היא משהו שאין לו תחליף.</p>
+
+    <p class="para reveal">אני מאחל לך קודם כול בריאות כי אין דבר שחשוב יותר מזה. שתמיד תהיי מאושרת, שתקומי כל בוקר עם חיוך, שתצחקי הרבה, שתיהני מהחיים ושתמיד יהיו לך סיבות להיות שמחה. אני מאחל לך שכל הטוב שאת נותנת לכל האנשים סביבך יחזור אלייך פי אלף ושתמיד תהיי מוקפת באנשים שאוהבים אותך ושמעריכים אותך בדיוק כמו שמגיע לך.</p>
+
+    <p class="para reveal">אני מאחל לך שתצליחי להגשים כל חלום שיש לך, שתעשי דברים בשביל עצמך, שתדאגי גם לעצמך ולא רק לכולם ושתדעי לעצור לפעמים וליהנות מכל מה שבנית והשגת.</p>
+
+    <p class="para reveal">ואני רוצה שתדעי שאני מקווה שיום אחד אצליח להחזיר לך אפילו חלק קטן מכל מה שנתת לי לאורך השנים. אני מקווה שתמיד אהיה ילד שתוכלי להתגאות בו, שתמיד אוכל לגרום לך להיות גאה בי ושאוכל להחזיר לך על כל האהבה, ההשקעה והאמונה שלך בי.</p>
+
+    <p class="para reveal">תודה שאת אמא שלי, תודה על מי שאת בשבילי ותודה על הזכות לגדול לצדך ולדעת שתמיד יש לי בית לחזור אליו ובן אדם שתמיד יהיה אכפת לו ממני.</p>
+
+    <p class="para last reveal">אני אוהב אותך יותר ממה שמילים יכולות לתאר ומאחל לך יום הולדת הכי שמח בעולם כי אם יש מישהי שמגיע לה את כל האושר שבעולם, זאת את! יום הולדת שמח אמא שלי, הלב שלי והחיים שלי ❤️❤️❤️</p>
+
+    <p class="sign reveal">אוהב הכי בעולם, איתמר ❤️</p>
+
+    <div class="again-wrap reveal">
+      <button class="btn-gold" id="againBtn" type="button">הפרח עוד קונפטי ✨</button>
+    </div>
+  </article>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ================= Photo fallback ================= */
+  var img = document.getElementById("momImg");
+  var frame = document.getElementById("frame");
+  img.addEventListener("error", function () {
+    img.style.display = "none";
+    frame.classList.add("noimg");
+  });
+
+  /* ================= Confetti ================= */
+  var canvas = document.getElementById("confetti");
+  var ctx2d = canvas.getContext("2d");
+  var particles = [];
+  var rafId = null;
+  var W = 0, H = 0, DPR = 1;
+
+  function resizeCanvas() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    ctx2d.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  resizeCanvas();
+  window.addEventListener("resize", resizeCanvas);
+
+  var COLORS = ["#d4af37", "#f0d77a", "#e8cf7e", "#f7e7b4", "#b8912a", "#fff3cf", "#e9c46a", "#f4e4c1"];
+
+  function rand(a, b) { return a + Math.random() * (b - a); }
+
+  function spawn(x, y, angleMin, angleMax, speedMin, speedMax) {
+    var a = rand(angleMin, angleMax);
+    var s = rand(speedMin, speedMax);
+    particles.push({
+      x: x, y: y,
+      vx: Math.cos(a) * s,
+      vy: Math.sin(a) * s,
+      w: rand(5, 10),
+      h: rand(8, 15),
+      round: Math.random() < 0.3,
+      rot: rand(0, Math.PI * 2),
+      vr: rand(-0.2, 0.2),
+      tilt: rand(0, Math.PI * 2),
+      vt: rand(0.05, 0.15),
+      color: COLORS[(Math.random() * COLORS.length) | 0],
+      life: 0,
+      maxLife: rand(220, 340)
+    });
+  }
+
+  function burst() {
+    var n = reduceMotion ? 50 : (W < 500 ? 110 : 180);
+    var i;
+    // two cannons from the lower corners
+    for (i = 0; i < n; i++) {
+      spawn(0, H * 0.85, -Math.PI * 0.48, -Math.PI * 0.2, 11, 24);
+      spawn(W, H * 0.85, -Math.PI * 0.8, -Math.PI * 0.52, 11, 24);
+    }
+    // soft shower from the top
+    for (i = 0; i < n; i++) {
+      spawn(rand(0, W), rand(-60, -10), Math.PI * 0.35, Math.PI * 0.65, 1, 4);
+    }
+    if (!rafId) rafId = requestAnimationFrame(tick);
+  }
+
+  function tick() {
+    ctx2d.clearRect(0, 0, W, H);
+    var alive = [];
+    for (var i = 0; i < particles.length; i++) {
+      var p = particles[i];
+      p.life++;
+      p.vx *= 0.985;
+      p.vy = p.vy * 0.985 + 0.2;
+      p.x += p.vx + Math.sin(p.tilt) * 0.6;
+      p.y += p.vy;
+      p.rot += p.vr;
+      p.tilt += p.vt;
+
+      var fade = p.life > p.maxLife * 0.7 ? Math.max(0, 1 - (p.life - p.maxLife * 0.7) / (p.maxLife * 0.3)) : 1;
+      if (fade > 0 && p.y < H + 40) {
+        ctx2d.save();
+        ctx2d.globalAlpha = fade;
+        ctx2d.translate(p.x, p.y);
+        ctx2d.rotate(p.rot);
+        ctx2d.scale(1, Math.cos(p.tilt));
+        ctx2d.fillStyle = p.color;
+        if (p.round) {
+          ctx2d.beginPath();
+          ctx2d.arc(0, 0, p.w / 2, 0, Math.PI * 2);
+          ctx2d.fill();
+        } else {
+          ctx2d.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        }
+        ctx2d.restore();
+        alive.push(p);
+      }
+    }
+    particles = alive;
+    if (particles.length) {
+      rafId = requestAnimationFrame(tick);
+    } else {
+      rafId = null;
+      ctx2d.clearRect(0, 0, W, H);
+    }
+  }
+
+  /* ================= Piano (Web Audio) ================= */
+  var AC = window.AudioContext || window.webkitAudioContext;
+  var audio = null;      // { ctx, master, bus }
+  var muted = false;
+  var timer = null;
+  var nextTime = 0;
+  var step = 0;
+
+  var BPM = 65;
+  var EIGHTH = 60 / BPM / 2;   // slow, ~0.46s per eighth note
+  var ATTACK = 0.08;           // soft attack
+  var RELEASE = 1.8;           // long release
+
+  // C Major / F Major progression: C - G - Am - F | C - F - G - C
+  var BARS = [
+    { bass: 130.81, arp: [196.00, 261.63, 329.63, 392.00], mel: { 0: 659.25, 4: 783.99 } },  // C
+    { bass: 98.00,  arp: [246.94, 293.66, 392.00, 493.88], mel: { 0: 587.33, 4: 493.88 } },  // G
+    { bass: 110.00, arp: [261.63, 329.63, 440.00, 523.25], mel: { 0: 523.25, 4: 659.25 } },  // Am
+    { bass: 87.31,  arp: [220.00, 261.63, 349.23, 440.00], mel: { 0: 523.25, 4: 440.00 } },  // F
+    { bass: 130.81, arp: [196.00, 261.63, 329.63, 392.00], mel: { 0: 783.99, 4: 659.25 } },  // C
+    { bass: 87.31,  arp: [220.00, 261.63, 349.23, 440.00], mel: { 0: 698.46, 4: 523.25 } },  // F
+    { bass: 98.00,  arp: [246.94, 293.66, 392.00, 493.88], mel: { 0: 587.33, 4: 493.88 } },  // G
+    { bass: 130.81, arp: [196.00, 261.63, 329.63, 392.00], mel: { 0: 659.25 } }              // C
+  ];
+  var PATTERN = [0, 1, 2, 3, 2, 1, 3, 1];
+
+  function initAudio() {
+    if (!AC || audio) return;
+    try {
+      var ctx = new AC();
+      var master = ctx.createGain();
+      master.gain.value = muted ? 0 : 0.5;
+      master.connect(ctx.destination);
+
+      var bus = ctx.createGain();
+      bus.gain.value = 1;
+
+      // warm, rounded tone
+      var tone = ctx.createBiquadFilter();
+      tone.type = "lowpass";
+      tone.frequency.value = 1900;
+      tone.Q.value = 0.4;
+      bus.connect(tone);
+      tone.connect(master);
+
+      // gentle echo (weak feedback) for a soft room feel
+      var delay = ctx.createDelay(1.0);
+      delay.delayTime.value = 0.42;
+      var fb = ctx.createGain();
+      fb.gain.value = 0.25;
+      var damp = ctx.createBiquadFilter();
+      damp.type = "lowpass";
+      damp.frequency.value = 1400;
+      var wet = ctx.createGain();
+      wet.gain.value = 0.24;
+      tone.connect(delay);
+      delay.connect(damp);
+      damp.connect(fb);
+      fb.connect(delay);
+      damp.connect(wet);
+      wet.connect(master);
+
+      audio = { ctx: ctx, master: master, bus: bus };
+    } catch (e) {
+      audio = null;
+    }
+  }
+
+  // hold = how long the note sustains before the long release begins
+  function playNote(freq, when, hold, vol) {
+    var ctx = audio.ctx;
+    var end = when + ATTACK + hold + RELEASE;
+
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.linearRampToValueAtTime(vol, when + ATTACK);
+    g.gain.exponentialRampToValueAtTime(vol * 0.55, when + ATTACK + hold);
+    g.gain.exponentialRampToValueAtTime(0.0001, end);
+    g.connect(audio.bus);
+
+    // soft sine body
+    var o1 = ctx.createOscillator();
+    o1.type = "sine";
+    o1.frequency.value = freq;
+    o1.connect(g);
+
+    // triangle adds warmth, slightly detuned and quieter
+    var o2 = ctx.createOscillator();
+    o2.type = "triangle";
+    o2.frequency.value = freq;
+    o2.detune.value = 4;
+    var g2 = ctx.createGain();
+    g2.gain.value = 0.32;
+    o2.connect(g2);
+    g2.connect(g);
+
+    // faint upper partial for a hint of hammer brightness
+    var o3 = ctx.createOscillator();
+    o3.type = "sine";
+    o3.frequency.value = freq * 2;
+    var g3 = ctx.createGain();
+    g3.gain.value = 0.07;
+    o3.connect(g3);
+    g3.connect(g);
+
+    o1.start(when); o2.start(when); o3.start(when);
+    o1.stop(end + 0.05); o2.stop(end + 0.05); o3.stop(end + 0.05);
+  }
+
+  function schedule() {
+    if (!audio) return;
+    var ctx = audio.ctx;
+    while (nextTime < ctx.currentTime + 0.4) {
+      var bar = BARS[Math.floor(step / 8) % BARS.length];
+      var pos = step % 8;
+      var human = (Math.random() - 0.5) * 0.012;   // tiny timing/velocity variation
+      var t = nextTime + Math.max(0, human);
+      var v = 1 + (Math.random() - 0.5) * 0.18;
+
+      // left hand: deep, soft bass on beats 1 and 3
+      if (pos === 0) playNote(bar.bass, t, 2.2, 0.15 * v);
+      if (pos === 4) playNote(bar.bass * 2, t, 1.2, 0.07 * v);
+
+      // flowing arpeggio
+      playNote(bar.arp[PATTERN[pos]], t, 0.9, 0.065 * v);
+
+      // singing melody on top
+      if (bar.mel[pos]) playNote(bar.mel[pos], t + 0.01, pos === 0 ? 1.6 : 1.1, 0.11 * v);
+
+      nextTime += EIGHTH;
+      step++;
+    }
+  }
+
+  function startMusic() {
+    initAudio();
+    if (!audio) return;
+    if (audio.ctx.state === "suspended") audio.ctx.resume();
+    if (timer) return;
+    nextTime = audio.ctx.currentTime + 0.15;
+    step = 0;
+    schedule();
+    timer = setInterval(schedule, 120);
+  }
+
+  var muteBtn = document.getElementById("muteBtn");
+  muteBtn.addEventListener("click", function () {
+    muted = !muted;
+    muteBtn.textContent = muted ? "🔇" : "🔊";
+    if (audio) {
+      audio.master.gain.setTargetAtTime(muted ? 0 : 0.5, audio.ctx.currentTime, 0.05);
+      if (!muted && audio.ctx.state === "suspended") audio.ctx.resume();
+    }
+  });
+
+  document.addEventListener("visibilitychange", function () {
+    if (!audio) return;
+    if (document.hidden) {
+      audio.ctx.suspend();
+    } else if (!muted) {
+      audio.ctx.resume();
+    }
+  });
+
+  /* ================= Letter reveal ================= */
+  var intro = document.getElementById("intro");
+  var letter = document.getElementById("letter");
+  var opened = false;
+
+  function revealAll() {
+    var items = document.querySelectorAll(".reveal");
+    var i;
+    if (!("IntersectionObserver" in window)) {
+      for (i = 0; i < items.length; i++) items[i].classList.add("in");
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add("in");
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
+    for (i = 0; i < items.length; i++) io.observe(items[i]);
+  }
+
+  function openLetter() {
+    if (opened) return;
+    opened = true;
+
+    startMusic();
+    muteBtn.classList.add("show");
+    burst();
+
+    intro.classList.add("gone");
+    setTimeout(function () {
+      document.body.classList.remove("locked");
+      letter.classList.add("show");
+      window.scrollTo(0, 0);
+      // wait one frame so the transition runs after display change
+      requestAnimationFrame(function () {
+        requestAnimationFrame(revealAll);
+      });
+    }, reduceMotion ? 100 : 900);
+  }
+
+  document.getElementById("openBtn").addEventListener("click", openLetter);
+
+  document.getElementById("againBtn").addEventListener("click", function () {
+    burst();
+    startMusic();
+  });
+})();
+</script>
+</body>
+</html>
